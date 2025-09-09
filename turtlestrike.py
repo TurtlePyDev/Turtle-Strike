@@ -1,6 +1,7 @@
 import turtle
 import time
 import random
+import winsound
 
 solid_walls = []
 wallbang_walls = []
@@ -85,6 +86,13 @@ health_display = turtle.Turtle()
 health_display.hideturtle()
 health_display.penup()
 health_display.goto(0, 270)
+
+def bombhasbeenplanted():
+    winsound.PlaySound("Recording (13).wav", winsound.SND_FILENAME)
+
+def boom():
+        winsound.PlaySound("medium-explosion-40472.wav", winsound.SND_FILENAME | winsound.SND_ASYNC)
+
 
 def update_health_display():
     health_display.clear()
@@ -277,6 +285,7 @@ def countdown():
         bomb_display.clear()
         bomb_display.write("BOOM!", align="center", font=("Arial", 20, "bold"))
         bomb.hideturtle()
+        boom()
         bomb_planted = False
         end_game("T")
 
@@ -290,11 +299,19 @@ def plant_bomb():
         bomb_timer = 40
         bomb.goto(bomb_site.xcor(), bomb_site.ycor())
         bomb.showturtle()
+        bombhasbeenplanted()
         countdown()
 
 def end_game(winner):
     global game_over
     game_over = True
+    
+
+    if winner == "T":
+        winsound.PlaySound("terrorist-wins.wav", winsound.SND_FILENAME | winsound.SND_ASYNC)
+    elif winner == "CT":
+        winsound.PlaySound("counter-terrorists-win.wav", winsound.SND_FILENAME | winsound.SND_ASYNC)
+    
     display = turtle.Turtle()
     display.hideturtle()
     display.penup()
@@ -304,6 +321,9 @@ def end_game(winner):
     time.sleep(3)
     wn.bye()
 
+
+
+
 wn.listen()
 wn.onkeypress(move_up, "w")
 wn.onkeypress(move_down, "s")
@@ -311,6 +331,7 @@ wn.onkeypress(move_left, "a")
 wn.onkeypress(move_right, "d")
 wn.onkeypress(fire_bullet, "e")
 wn.onkeypress(plant_bomb, "b")
+
 
 update_health_display()
 
